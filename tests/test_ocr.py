@@ -46,6 +46,9 @@ ESPERADO = {
     "17.png": (125.0, 223.0, 0.0),    # crédito 0,00 em 2 linhas
     "18.png": (170.0, 348.96, 0.0),   # tabela longa; várias linhas zeradas no fim
     "19.png": (341.0, 367.0, 222.0),  # "Vale Alimentação (Voucher)" virava pix (era casado por "voucher")
+    "20.png": (285.0, 683.0, 0.0),    # Cartão de Crédito e PIX Voucher zerados
+    "21.png": (268.0, 660.9, 0.0),    # Caderneta/Delivery com centavos ignorados
+    "22.png": (724.9, 560.0, 20.0),   # 702,90 contado 2x: psm 6 com bbox inflada escapava do dedup
 }
 
 

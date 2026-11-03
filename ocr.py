@@ -156,11 +156,34 @@ def _dedup_tokens(tokens, medh):
     )
     unicos = []
     for t in tokens:
-        if any(abs(t["cy"] - u["cy"]) <= medh * 0.6 and abs(t["x"] - u["x"]) <= medh * 0.8
-               for u in unicos):
+        if any(_mesmo_token(t, u, medh) for u in unicos):
             continue
         unicos.append(t)
     return unicos
+
+
+def _sobreposicao_vertical(a, b):
+    """Fração da altura do menor bbox que se sobrepõe verticalmente ao outro."""
+    _, at, _, ah = a["bbox"]
+    _, bt, _, bh = b["bbox"]
+    inter = min(at + ah, bt + bh) - max(at, bt)
+    return max(0, inter) / max(1, min(ah, bh))
+
+
+def _mesmo_token(a, b, medh):
+    """
+    Dois tokens são a mesma palavra se estão na mesma posição (X e centro Y
+    próximos) OU se têm o MESMO texto, X próximo e bboxes que se sobrepõem
+    verticalmente. O 2º caso cobre o psm 6 devolver bbox inflada (ex: "702,90"
+    com altura 37 em vez de 14): o centro desloca ~10px, escapava do critério
+    de centro e a linha era contada 2x. Exigir texto igual evita fundir
+    palavras distintas de uma categoria quebrada em 2 linhas.
+    """
+    if abs(a["x"] - b["x"]) > medh * 0.8:
+        return False
+    if abs(a["cy"] - b["cy"]) <= medh * 0.6:
+        return True
+    return a["texto"] == b["texto"] and _sobreposicao_vertical(a, b) >= 0.5
 
 
 def _agrupar_por_y(tokens, medh):
