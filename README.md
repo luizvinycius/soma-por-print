@@ -93,6 +93,7 @@ A coluna esquerda da tabela (nome da forma de pagamento) é normalizada em categ
 | TEF Débito, Cartão Débito, Débito         | `debito`    |
 | PIX (Voucher)                             | `pix`       |
 | **PIX TEF (Pix)** / **TEF PIX (Pix)**     | *ignorado*  |
+| **TOT - PIX (Pix)**                       | *ignorado*  |
 | **Totais (R$)** / qualquer linha com "total" | *ignorado* |
 | Formas não mapeadas (ex: Caderneta, Delivery) | *ignorado* |
 

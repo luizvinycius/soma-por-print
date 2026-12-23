@@ -25,7 +25,7 @@ from categorias import normalizar_categoria
 _FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
 
 # Totais esperados (credito, debito, pix) por print — conferidos a olho na imagem.
-# Lembrete das regras: Caderneta/Delivery, PIX TEF/TEF PIX e Totais são ignorados.
+# Lembrete das regras: Caderneta/Delivery, PIX TEF/TEF PIX, TOT - PIX e Totais são ignorados.
 ESPERADO = {
     "1.png": (318.0, 462.0, 0.0),     # baixa resolução (zoom antigo); valores garbled
     "2.png": (306.0, 174.98, 0.0),    # categoria de crédito em 2 linhas
@@ -49,6 +49,7 @@ ESPERADO = {
     "20.png": (285.0, 683.0, 0.0),    # Cartão de Crédito e PIX Voucher zerados
     "21.png": (268.0, 660.9, 0.0),    # Caderneta/Delivery com centavos ignorados
     "22.png": (724.9, 560.0, 20.0),   # 702,90 contado 2x: psm 6 com bbox inflada escapava do dedup
+    "23.png": (1007.97, 948.0, 0.0),  # TOT - Crédito/Débito somam; TOT - PIX é ignorado
 }
 
 

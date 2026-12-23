@@ -49,16 +49,18 @@ Os nomes das formas de pagamento são normalizados para categorias simples:
 
 | Texto no OCR (exemplos)              | Categoria   |
 |--------------------------------------|-------------|
-| TEF Crédito, Cartão Crédito, Crédito | `credito`   |
-| TEF Débito, Cartão Débito, Débito    | `debito`    |
+| TEF Crédito, TOT - Crédito, Crédito  | `credito`   |
+| TEF Débito, TOT - Débito, Débito     | `debito`    |
 | PIX (Voucher)                        | `pix`       |
 | PIX TEF (Pix), TEF PIX (Pix)         | `IGNORAR`   |
+| TOT - PIX (Pix)                      | `IGNORAR`   |
 | Totais (R$)                          | `IGNORAR`   |
 | Qualquer forma não mapeada           | `IGNORAR`   |
 
 ### Regras de exclusão (IMPORTANTE)
 
 - **"PIX TEF" e "TEF PIX"** → qualquer linha que contenha **pix + tef** (em qualquer ordem) é completamente ignorada. Verificado **antes** do pix genérico, então só "PIX (Voucher)" e variações sem "tef" contam como `pix`.
+- **"TOT - PIX (Pix)"** → ignorado (linha com **pix + tot** como palavra isolada). Já "TOT - Crédito" e "TOT - Débito" **somam** normalmente.
 - **"Totais (R$)"** ou qualquer linha com "total" → completamente ignorado
 - Formas de pagamento fora de crédito/débito/pix (ex: "Caderneta", "Delivery") → **ignoradas de propósito**. Por isso o "Total" do app pode não bater com o "Totais (R$)" da nota.
 - Qualquer linha sem valor numérico identificável → ignorada silenciosamente
