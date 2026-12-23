@@ -81,7 +81,6 @@ def _ao_pressionar(tecla):
     global _ultimo_atalho
     norm = _normalizar(tecla)
     _pressionadas.add(norm)
-    _log(f"TECLA DOWN: {tecla!r} -> norm={norm!r} | pressionadas={_pressionadas}")
     if _pressionadas >= {"ctrl", "alt", "p"}:
         agora = time.time()
         with _atalho_lock:
