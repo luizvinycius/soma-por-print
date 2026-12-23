@@ -22,22 +22,23 @@ Você pressiona um atalho global, seleciona uma área da tela com uma tabela de 
 
 1. O app fica rodando em background, com um ícone **R$** na bandeja do sistema
 2. Você pressiona **`Ctrl+Alt+P`**
-3. A tela escurece — selecione a área com a tabela de pagamentos
+3. A tela escurece — selecione a área com a tabela de pagamentos (`ESC` ou botão direito cancelam)
 4. A imagem é processada por OCR e os pares *(categoria → valor)* são extraídos
 5. Os valores são classificados, somados aos totais e salvos em `totais.json`
-6. Um popup mostra os totais atualizados:
+6. Um popup mostra os totais atualizados, em tema claro ou escuro conforme o Windows:
 
 ```
-✅ Captura registrada
+              Total
+          R$ 1.054,00
 
-  Credito    R$ 348,00
-  Debito     R$ 480,00
-  Pix        R$ 226,00
-  ──────────────────────
-  Total      R$ 1.054,00
+   Crédito         R$ 348,00 ⧉
+   Débito          R$ 480,00 ⧉
+   Pix             R$ 226,00 ⧉
 
-  [Zerar Totais]   [Fechar]
+   [   Zerar   ]   [    OK    ]
 ```
+
+Clique numa linha (ou no total) para copiar o valor.
 
 ---
 
@@ -78,7 +79,7 @@ O ícone **R$** aparece na bandeja do sistema. No **Windows 11**, ícones novos 
 |---|---|
 | Capturar e somar | `Ctrl+Alt+P` → selecione a área |
 | Ver os totais atuais | botão direito no ícone → **Ver Totais** |
-| Zerar os totais | menu do ícone (ou botão no popup) → **Zerar Totais** |
+| Zerar os totais | menu do ícone → **Zerar Totais** (ou **Zerar** no popup) |
 | Sair | menu do ícone → **Sair** |
 
 ---
