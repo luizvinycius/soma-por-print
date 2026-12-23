@@ -15,6 +15,20 @@ class OverlayCaptura:
         self._rect = None
         self._screenshot = None
         self._tk_fundo = None
+        self._top = None
+
+    def cancelar(self):
+        """Fecha o overlay sem capturar. Não faz nada se ele já fechou."""
+        self._finalizar(None)
+
+    def _finalizar(self, imagem):
+        # O ESC pode chegar pelo overlay e pelo listener global: só o primeiro
+        # fecha e chama o callback (que libera o lock de captura uma única vez).
+        if self._top is None:
+            return
+        top, self._top = self._top, None
+        top.destroy()
+        self._callback(imagem)
 
     def iniciar(self):
         with mss.mss() as sct:
@@ -23,6 +37,7 @@ class OverlayCaptura:
             self._screenshot = Image.frombytes("RGB", raw.size, raw.rgb)
 
         top = tk.Toplevel(self._root)
+        self._top = top
         top.overrideredirect(True)
         top.attributes("-topmost", True)
         top.configure(cursor="crosshair")
@@ -40,7 +55,7 @@ class OverlayCaptura:
         canvas.pack(fill=tk.BOTH, expand=True)
         canvas.create_image(0, 0, anchor=tk.NW, image=self._tk_fundo)
         canvas.create_text(sw // 2, 28,
-                           text="Selecione a área da tabela. ESC para cancelar.",
+                           text="Selecione a área da tabela. ESC ou botão direito para cancelar.",
                            fill="white", font=("Arial", 13))
 
         def inicio(ev):
@@ -60,14 +75,14 @@ class OverlayCaptura:
             x1, y1 = min(self._ix, self._fx), min(self._iy, self._fy)
             x2, y2 = max(self._ix, self._fx), max(self._iy, self._fy)
             imagem = self._screenshot.crop((x1, y1, x2, y2)) if (x2-x1 > 10 and y2-y1 > 10) else None
-            top.destroy()
-            self._callback(imagem)
-
-        def cancelar(ev=None):
-            top.destroy()
-            self._callback(None)
+            self._finalizar(imagem)
 
         canvas.bind("<ButtonPress-1>",   inicio)
         canvas.bind("<B1-Motion>",        arrastar)
         canvas.bind("<ButtonRelease-1>",  soltar)
-        top.bind("<Escape>", cancelar)
+        canvas.bind("<ButtonPress-3>",    lambda ev: self.cancelar())
+        top.bind("<Escape>",              lambda ev: self.cancelar())
+
+        # Janela sem borda (overrideredirect) não recebe o foco do teclado
+        # sozinha — sem forçar, o ESC nunca chega ao overlay.
+        top.focus_force()

@@ -12,7 +12,7 @@ Aplicação desktop para **Windows 10/11** que roda em background. Ao pressionar
 
 1. Aplicação fica rodando em background, com ícone **R$** na bandeja do sistema (system tray)
 2. Usuário pressiona **`Ctrl+Alt+P`** (atalho global, funciona com qualquer janela em foco)
-3. A tela escurece e o usuário seleciona uma área com o mouse (igual ao Snipping Tool); `ESC` cancela
+3. A tela escurece e o usuário seleciona uma área com o mouse (igual ao Snipping Tool); `ESC` ou o botão direito cancelam (o `ESC` chega pelo listener global, pois o overlay sem borda nem sempre tem o foco do teclado)
 4. Após soltar o mouse, a imagem capturada é processada via OCR
 5. O sistema extrai pares de (categoria → valor) da tabela
 6. Os valores são classificados, acumulados e salvos em `totais.json`

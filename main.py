@@ -37,6 +37,9 @@ _fila: queue.Queue = queue.Queue()
 # Evita capturas simultâneas
 _captura_lock = threading.Lock()
 
+# Overlay de seleção mais recente (para o ESC global poder fechá-lo)
+_overlay = None
+
 # Estado das teclas pressionadas para compor o atalho
 _pressionadas: set = set()
 
@@ -81,6 +84,9 @@ def _ao_pressionar(tecla):
     global _ultimo_atalho
     norm = _normalizar(tecla)
     _pressionadas.add(norm)
+    # ESC pelo listener global: não depende de o overlay ter o foco do teclado
+    if tecla == kb.Key.esc:
+        _fila.put(("cancelar_captura",))
     if _pressionadas >= {"ctrl", "alt", "p"}:
         agora = time.time()
         with _atalho_lock:
@@ -155,6 +161,7 @@ def _processar_captura(root, imagem):
 # ── Loop de eventos tkinter (roda no main thread) ─────────────────────────────
 
 def _processar_fila(root):
+    global _overlay
     try:
         while True:
             msg = _fila.get_nowait()
@@ -172,10 +179,15 @@ def _processar_fila(root):
                         threading.Thread(
                             target=_processar_captura, args=(root, img), daemon=True
                         ).start()
-                    OverlayCaptura(root, _on_captura).iniciar()
+                    _overlay = OverlayCaptura(root, _on_captura)
+                    _overlay.iniciar()
                     _log("OVERLAY iniciado")
                 else:
                     _log("LOCK ocupado -> ignorando captura duplicada")
+
+            elif acao == "cancelar_captura":
+                if _overlay:
+                    _overlay.cancelar()
 
             elif acao == "ver_totais":
                 mostrar_popup_totais(root, carregar_totais(), callback_zerar=zerar_totais)
